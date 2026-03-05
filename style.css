@@ -1,0 +1,581 @@
+/* ============================================================
+   ANANT AYURVEDAM — PANCHKARMA CHIKITSALAY
+   style.css
+   ============================================================ */
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --red:        #c0392b;
+  --dark-red:   #8b1a1a;
+  --green:      #1a6b3c;
+  --dark-green: #145232;
+  --light-green:#e8f5e0;
+  --gold:       #d4a017;
+  --orange:     #e87722;
+  --bg-cream:   #fdf8f0;
+  --white:      #ffffff;
+  --text-dark:  #1a1a1a;
+  --shadow:     0 4px 18px rgba(0,0,0,.12);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif Devanagari', serif;
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { display:block; max-width:100%; }
+a   { text-decoration:none; color:inherit; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  background: linear-gradient(135deg,#f5f0e8 0%,#fffdf7 50%,#f0f5e8 100%);
+  border-bottom: 3px solid var(--green);
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 14px rgba(0,0,0,.18);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* --- logo --- */
+.logo-section { display:flex; align-items:center; gap:16px; }
+
+.logo-circle { width:76px; height:76px; flex-shrink:0; }
+
+.brand-block .brand-hindi {
+  font-size: clamp(1.7rem,4vw,2.9rem);
+  background: linear-gradient(135deg,#c0392b,#e87722,#c0392b);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-weight: 700;
+  line-height: 1.1;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  filter: drop-shadow(1px 1px 0 #e87722);
+}
+
+.brand-block .brand-sub {
+  font-size: clamp(.95rem,2vw,1.3rem);
+  color: var(--green);
+  font-weight: 600;
+}
+
+/* --- right contact --- */
+.header-contact { text-align:right; }
+
+.doctor-name {
+  font-size: clamp(1rem,2.5vw,1.4rem);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.doctor-qual {
+  font-size: .82rem;
+  color: #444;
+  font-family: 'EB Garamond', serif;
+}
+
+.contact-numbers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.whatsapp-icon {
+  width: 22px; height: 22px;
+  background: #25D366;
+  border-radius: 50%;
+  display:inline-flex;
+  align-items:center; justify-content:center;
+  color:#fff;
+  font-size:13px; font-weight:900;
+}
+
+.phone-num {
+  font-size: clamp(.85rem,2vw,1.1rem);
+  color: var(--dark-green);
+  font-weight: 700;
+  font-family: 'EB Garamond', serif;
+  letter-spacing:.5px;
+}
+
+/* --- timing bar --- */
+.timing-bar {
+  background: var(--green);
+  color: #fff;
+  text-align: center;
+  padding: 6px 20px;
+  font-size: clamp(.65rem,1.8vw,.85rem);
+  line-height: 1.5;
+}
+.timing-bar .tip { color:#ffe066; font-weight:700; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+nav {
+  background: var(--dark-green);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #d4f5d4;
+  padding: 11px 20px;
+  font-size: clamp(.72rem,1.7vw,.92rem);
+  transition: background .2s, color .2s;
+  border-right: 1px solid rgba(255,255,255,.1);
+}
+nav a:last-child { border-right:none; }
+nav a:hover, nav a.active { background:var(--green); color:#fff; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg,#f5ede0 0%,#e8f5e0 60%,#f0ede8 100%);
+  padding: 50px 24px 44px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content:'';
+  position:absolute; top:-50px; right:-50px;
+  width:240px; height:240px;
+  background:radial-gradient(circle,rgba(26,107,60,.07) 0%,transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.hero h1 {
+  font-size: clamp(1.4rem,5vw,2.8rem);
+  color: var(--green);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: clamp(.9rem,2vw,1.1rem);
+  color: #555;
+  max-width: 700px;
+  margin: 0 auto 22px;
+  line-height: 1.7;
+}
+
+.address-bar {
+  background: var(--green);
+  color: #fff;
+  display: inline-block;
+  padding: 9px 28px;
+  border-radius: 28px;
+  font-size: clamp(.7rem,1.8vw,.92rem);
+}
+
+/* ============================================================
+   SHARED SECTION WRAPPER
+   ============================================================ */
+.section-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 48px 18px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.2rem,3.5vw,2rem);
+  color: var(--green);
+  font-weight: 700;
+  margin-bottom: 32px;
+  position: relative;
+  padding-bottom: 13px;
+}
+.section-title::after {
+  content:'';
+  position:absolute; bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:86px; height:3px;
+  background:linear-gradient(90deg,var(--red),var(--orange));
+  border-radius:2px;
+}
+
+/* ============================================================
+   PANCHAKARMA CARDS (top 8)
+   ============================================================ */
+.pk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px,1fr));
+  gap: 20px;
+}
+
+.pk-card {
+  background: #fff;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .22s, box-shadow .22s;
+}
+.pk-card:hover { transform:translateY(-5px); box-shadow:0 12px 32px rgba(26,107,60,.22); }
+
+.pk-card__img {
+  width:100%; height:170px;
+  object-fit:cover;
+}
+
+.pk-card__header {
+  background: var(--green);
+  color: #fff;
+  padding: 10px 14px;
+  text-align: center;
+}
+.pk-card__header .hindi { font-size:clamp(1rem,2vw,1.15rem); font-weight:700; }
+.pk-card__header .en   { font-size:.74rem; opacity:.85; font-family:'EB Garamond',serif; font-style:italic; }
+
+.pk-card__body { padding:12px 14px; }
+.pk-card__body .def {
+  font-size:.78rem; color:#555; line-height:1.55; margin-bottom:9px; font-style:italic;
+}
+.uses-label {
+  display:block;
+  color:var(--gold); font-weight:700; font-size:.82rem; margin-bottom:6px; font-style:italic;
+}
+.uses-pills { display:flex; flex-wrap:wrap; gap:5px; }
+.uses-pills li {
+  list-style:none;
+  background:var(--light-green);
+  color:var(--dark-green);
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.72rem;
+  border:1px solid #c8e6c9;
+}
+
+/* ============================================================
+   CONDITIONS TREATED
+   ============================================================ */
+.conditions-section {
+  background: linear-gradient(135deg,#1a6b3c,#145232);
+  padding: 48px 18px;
+}
+.conditions-section .section-title { color:#ffe066; }
+.conditions-section .section-title::after { background:linear-gradient(90deg,#ffe066,#ffb700); }
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px,1fr));
+  gap: 14px;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.condition-card {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: background .2s, transform .2s;
+  cursor: default;
+}
+.condition-card:hover { background:rgba(255,255,255,.2); transform:translateY(-3px); }
+
+.condition-card__img {
+  width:100%; height:110px;
+  object-fit:cover;
+  opacity:.92;
+}
+
+.condition-card__label {
+  padding: 8px 10px;
+  text-align:center;
+  font-size:clamp(.75rem,1.7vw,.88rem);
+  color:#fff;
+  font-weight:600;
+}
+
+/* ============================================================
+   SPECIAL TREATMENTS
+   ============================================================ */
+.special-section { background:#f9f3e8; padding:48px 18px; }
+
+.special-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px,1fr));
+  gap: 20px;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.special-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid #e0d0b0;
+  transition: transform .22s;
+}
+.special-card:hover { transform:translateY(-4px); }
+
+.special-card__img {
+  width:100%; height:160px;
+  object-fit:cover;
+}
+
+.special-card__header {
+  background: linear-gradient(135deg,var(--dark-green),var(--green));
+  padding: 13px 16px;
+  text-align: center;
+}
+.special-card__header .hindi-name {
+  font-size:clamp(1.05rem,2.5vw,1.35rem);
+  font-weight:700;
+  color:var(--gold);
+}
+.special-card__header .en-name {
+  font-size:.76rem;
+  color:#d4f5d4;
+  font-family:'EB Garamond',serif;
+  font-style:italic;
+}
+
+.special-card__body {
+  padding:14px;
+  font-size:.8rem;
+  color:#444;
+  line-height:1.6;
+}
+.special-card__body p { margin-bottom:8px; }
+
+.benefit-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.benefit-tag {
+  background:var(--light-green);
+  color:var(--dark-green);
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.72rem;
+  border:1px solid #c8e6c9;
+}
+
+/* ============================================================
+   GARBHASANSKAAR
+   ============================================================ */
+.garb-section {
+  background: linear-gradient(135deg,#e8f5e0,#f5ede0);
+  padding: 48px 18px;
+}
+
+.garb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1220px;
+  margin: 0 auto 28px;
+}
+
+.garb-card {
+  background: #fff;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.garb-card h3 {
+  color:var(--red);
+  font-size:clamp(1rem,2.5vw,1.2rem);
+  margin-bottom:8px;
+  font-weight:700;
+}
+.garb-card p { font-size:.82rem; color:#555; margin-bottom:10px; line-height:1.6; }
+
+.fayde-label { color:var(--red); font-weight:700; font-style:italic; font-size:.9rem; margin-bottom:6px; display:block; }
+
+.fayde-list { list-style:none; font-size:.8rem; color:#333; }
+.fayde-list li { padding:4px 0 4px 18px; position:relative; }
+.fayde-list li::before {
+  content:'▶';
+  position:absolute; left:0; top:6px;
+  color:var(--green); font-size:.62rem;
+}
+
+/* --- Suvarnprashan box --- */
+.suv-box {
+  background: #fff;
+  border: 2px solid var(--green);
+  border-radius: 14px;
+  padding: 28px 24px;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.suv-box .suv-title { font-size:clamp(1.2rem,3vw,1.8rem); color:var(--gold); font-weight:700; margin-bottom:8px; }
+.suv-box .suv-subtitle { font-size:clamp(.85rem,2vw,1rem); color:var(--green); font-weight:600; margin-bottom:4px; }
+.age-badge {
+  background:var(--green); color:#fff;
+  display:inline-block; padding:4px 22px;
+  border-radius:22px; font-size:.85rem; margin:8px 0 16px;
+}
+
+.suv-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  text-align:left; max-width:720px; margin:0 auto;
+}
+
+.suv-shloka {
+  background:#f9f3e8;
+  border-left:4px solid var(--gold);
+  padding:12px 16px;
+  font-size:.78rem; color:#555;
+  font-style:italic;
+  font-family:'Tiro Devanagari Hindi',serif;
+  line-height:1.9;
+  border-radius:0 8px 8px 0;
+}
+.suv-shloka em { color:var(--gold); }
+
+/* ============================================================
+   ALKA KESHYA BAR
+   ============================================================ */
+.alka-bar {
+  background: linear-gradient(90deg,#f5e6c8,#fdf0d8,#f5e6c8);
+  border-top:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+  padding:16px 24px;
+  text-align:center;
+}
+.alka-bar strong { font-size:clamp(1rem,2.5vw,1.35rem); color:var(--dark-green); font-family:'EB Garamond',serif; }
+.alka-bar span   { font-size:clamp(.75rem,1.5vw,.88rem); color:#666; display:block; margin-top:2px; font-family:'EB Garamond',serif; font-style:italic; }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-section {
+  background: linear-gradient(135deg,#1a6b3c,#0d4a2a);
+  padding: 48px 18px;
+  color: #fff;
+}
+.contact-section .section-title { color:#ffe066; }
+.contact-section .section-title::after { background:linear-gradient(90deg,#ffe066,#ffb700); }
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  max-width: 960px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.addr-block h3 { font-size:clamp(1.1rem,3vw,1.55rem); color:#ffe066; margin-bottom:10px; }
+.addr-block p  { font-size:clamp(.78rem,1.8vw,.95rem); line-height:1.75; opacity:.9; }
+.addr-block p + p { margin-top:8px; }
+
+.contact-details p { font-size:clamp(.78rem,1.8vw,.92rem); margin-bottom:8px; display:flex; align-items:center; gap:9px; }
+.contact-details .label { opacity:.7; min-width:64px; font-size:.78rem; }
+
+.big-phone { font-size:clamp(1.1rem,3vw,1.65rem); font-weight:700; color:#ffe066; font-family:'EB Garamond',serif; letter-spacing:1px; }
+.reg-no { font-size:.78rem; opacity:.65; font-family:'EB Garamond',serif; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background:#0d2c1a;
+  color:rgba(255,255,255,.55);
+  text-align:center;
+  padding:18px;
+  font-size:.78rem;
+  font-family:'EB Garamond',serif;
+  line-height:1.7;
+}
+footer strong { color:#ffe066; }
+
+/* ============================================================
+   SCROLL-TO-TOP
+   ============================================================ */
+.scroll-top {
+  position:fixed; bottom:26px; right:22px;
+  background:var(--green); color:#fff;
+  width:44px; height:44px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);
+  transition:background .2s, transform .2s;
+  z-index:300;
+}
+.scroll-top:hover { background:var(--dark-green); transform:translateY(-3px); }
+
+/* ============================================================
+   RESPONSIVE — MEDIA QUERIES
+   ============================================================ */
+
+/* ---- Large desktop ≥ 1200px ---- */
+@media (min-width:1200px) {
+  .pk-grid          { grid-template-columns:repeat(4,1fr); }
+  .conditions-grid  { grid-template-columns:repeat(5,1fr); }
+  .special-grid     { grid-template-columns:repeat(3,1fr); }
+}
+
+/* ---- Tablet landscape 900–1199px ---- */
+@media (max-width:1199px) {
+  .pk-grid         { grid-template-columns:repeat(3,1fr); }
+  .conditions-grid { grid-template-columns:repeat(4,1fr); }
+}
+
+/* ---- Tablet portrait 680–899px ---- */
+@media (max-width:899px) {
+  .pk-grid         { grid-template-columns:repeat(2,1fr); }
+  .conditions-grid { grid-template-columns:repeat(3,1fr); }
+  .special-grid    { grid-template-columns:repeat(2,1fr); }
+  .garb-grid       { grid-template-columns:1fr; }
+  .suv-inner       { grid-template-columns:1fr; }
+}
+
+/* ---- Phablet 600–679px ---- */
+@media (max-width:679px) {
+  .header-top { flex-direction:column; align-items:flex-start; }
+  .header-contact { text-align:left; width:100%; }
+  .contact-numbers { justify-content:flex-start; }
+  .contact-inner { grid-template-columns:1fr; text-align:center; }
+  .addr-block { text-align:center; }
+  .contact-details p { justify-content:center; }
+}
+
+/* ---- Mobile 480–599px ---- */
+@media (max-width:599px) {
+  .pk-grid         { grid-template-columns:repeat(2,1fr); }
+  .conditions-grid { grid-template-columns:repeat(2,1fr); }
+  .special-grid    { grid-template-columns:1fr; }
+  nav a { padding:9px 13px; font-size:.68rem; }
+}
+
+/* ---- Small mobile < 400px ---- */
+@media (max-width:399px) {
+  .pk-grid         { grid-template-columns:1fr; }
+  .conditions-grid { grid-template-columns:repeat(2,1fr); }
+  .logo-circle     { width:58px; height:58px; }
+  .brand-block .brand-hindi { font-size:1.4rem; }
+}
